@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pose-angle-tracker"
+version = "0.1.0"
+description = "Lightweight joint-angle calculator, EMA smoothing, posture feedback engine, and rep counter designed for MediaPipe BlazePose keypoint streams."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ramish Faraz" }]
+requires-python = ">=3.10"
+keywords = ["pose-estimation", "mediapipe", "blazepose", "physiotherapy", "computer-vision", "edge-ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+[project.optional-dependencies]
+webcam = ["opencv-python>=4.8", "mediapipe>=0.10", "numpy>=1.24"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+pose-angle-tracker = "pose_angle_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
